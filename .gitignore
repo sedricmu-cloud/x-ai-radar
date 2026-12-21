@@ -1,0 +1,24 @@
+# Personal local config & private persona (use *.example.* templates in repo)
+config.yaml
+persona/persona.md
+
+# Daily radar caches & copyrighted clipped articles (never commit third-party full text)
+sources/radar/*.md
+sources/radar/*.json
+sources/clippings/*.md
+!sources/clippings/README.md
+
+# Private drafts, schedules, and X Premium analytics exports
+drafts/*.md
+schedule/*.md
+!schedule/README.md
+analytics/*.csv
+analytics/*-review.md
+analytics/*-diagnosis.md
+
+# Python & OS noise
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.env

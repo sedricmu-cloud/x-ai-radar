@@ -1,0 +1,278 @@
+# x-ai-radar 配置文件模板
+# 复制为 config.yaml 后按需修改；不复制也可直接运行脚本（使用内置默认 31 源）
+
+account:
+  handle: "@your_handle"         # 填入你的 X 账号 Handle
+  language: "zh-CN"
+  has_premium: true              # 免费号改为 false（强制 280 权重字符校验 + Thread）；蓝V保持 true
+  max_weighted_chars: 25000      # 免费号改为 280
+  safe_weighted_chars: 268       # 轻短推参考线
+
+cadence:
+  mode: "premium_growth"         # ultra_light | premium_growth | high_volume
+  short_tweets_per_day: 4        # 每天建议发布条数
+  replies_quotes_per_day: 10     # 每天前排回复/引用条数
+  deep_content_per_week: 2       # 每周深度长文/Thread 篇数
+  deep_format: "article"         # article（蓝V长文） | thread（免费号推文串）
+  variants_per_topic: 3          # 每个选题默认生成变体数
+
+content_mix:
+  frontier_curation: 70          # 大厂一手发布 + 英文顶流引用 + 前沿工具
+  trend_sharp_take: 15           # 行业趋势与本质锐评
+  business_monetization: 15      # 独立开发与 AI 商业变现案例
+
+radar:
+  lookback_hours: 72
+  lab_lookback_days: 14
+  max_items_per_source: 12
+  top_n_output: 25
+  proxy: ""                      # 留空自动读取系统代理；如需指定可填 "http://127.0.0.1:7890"
+
+  keywords_high:
+    - "ai"
+    - "llm"
+    - "agent"
+    - "agents"
+    - "claude"
+    - "openai"
+    - "gemini"
+    - "grok"
+    - "xai"
+    - "gpt"
+    - "deepseek"
+    - "qwen"
+    - "anthropic"
+    - "cursor"
+    - "coding"
+    - "vibe coding"
+    - "open source"
+    - "benchmark"
+    - "workflow"
+    - "automation"
+    - "saas"
+    - "mrr"
+    - "arr"
+    - "indie"
+    - "monetize"
+    - "startup"
+    - "revenue"
+    - "pricing"
+    - "solo founder"
+    - "product"
+    - "video"
+    - "voice"
+    - "model"
+    - "codex"
+    - "nvidia"
+    - "jensen huang"
+    - "elon musk"
+    - "yann lecun"
+    - "declaude"
+    - "sam altman"
+    - "boycott"
+    - "backlash"
+
+  keywords_exclude:
+    - "layoff"
+    - "resume"
+    - "interview prep"
+    - "leetcode"
+    - "hr"
+    - "politics"
+    - "election"
+    - "nsfw"
+    - "18+"
+    - "porn"
+    - "free ai api"
+    - "free api"
+    - "free models"
+    - "free requests"
+    - "awesome-free"
+    - "awesome-"
+    - "curated list of"
+    - "uncensored"
+    - "customer-stories"
+    - "decompile"
+    - "b-rep"
+    - "trainium"
+    - "nki kernel"
+    - "price prediction"
+    - "cardano"
+    - "dogecoin"
+    - "shiba inu"
+    - "xrp"
+    - "motley fool"
+    - "stock to buy"
+    - "incredible news for"
+    - "rally to $"
+    - "dividend"
+
+  keywords_downweight:
+    - "lora adapter"
+    - "ontology"
+    - "cuda"
+    - "triton kernel"
+    - "inference engine"
+    - "vllm"
+    - "reverse engineering"
+    - "formal verification"
+    - "deterministic simulation"
+    - "safeguards"
+    - "risk assessment"
+    - "human oversight"
+    - "governance"
+    - "quantization"
+    - "kernel stack"
+    - "compiler"
+    - "fp4"
+
+  sources:
+    hacker_news:
+      enabled: true
+      min_points: 80
+    show_hn:
+      enabled: true
+      min_points: 20
+    github_trending:
+      enabled: true
+      min_stars: 150
+
+    official_labs:
+      - name: "OpenAI 官方"
+        url: "https://openai.com/news/rss.xml"
+        x_handle: "OpenAI"
+        weight: 1.55
+      - name: "Anthropic / Claude 官方"
+        url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml"
+        x_handle: "AnthropicAI"
+        weight: 1.55
+      - name: "Claude 官方博客"
+        url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_claude.xml"
+        x_handle: "claudeai"
+        weight: 1.50
+      - name: "Google AI / Gemini 官方"
+        url: "https://blog.google/technology/ai/rss/"
+        x_handle: "GoogleDeepMind"
+        weight: 1.55
+      - name: "xAI / Grok 官方"
+        url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_xainews.xml"
+        x_handle: "xai"
+        weight: 1.55
+      - name: "NVIDIA 官方"
+        url: "https://blogs.nvidia.com/feed/"
+        x_handle: "nvidia"
+        weight: 1.55
+      - name: "Meta AI 官方"
+        url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_meta_ai.xml"
+        x_handle: "AIatMeta"
+        weight: 1.45
+      - name: "Cursor 官方"
+        url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_cursor.xml"
+        x_handle: "cursor_ai"
+        weight: 1.45
+      - name: "DeepSeek 官方更新"
+        url: "https://api-docs.deepseek.com/updates/"
+        x_handle: "deepseek_ai"
+        type: "deepseek_html"
+        weight: 1.55
+
+    titans_drama_feeds:
+      - name: "马斯克 / xAI / Grok 动态"
+        url: "https://news.google.com/rss/search?q=(%22Elon+Musk%22+OR+xAI+OR+Grok)+AI+-crypto+-bitcoin+-cardano+-dogecoin+-xrp+-%22price+prediction%22+when:3d&hl=en-US&gl=US&ceid=US:en"
+        x_handle: "elonmusk"
+        category: "titan_drama"
+        weight: 1.50
+      - name: "黄仁勋 / NVIDIA 动态"
+        url: "https://news.google.com/rss/search?q=(%22Jensen+Huang%22+OR+NVIDIA)+AI+-stock+-%22motley+fool%22+-%22price+target%22+-dividend+when:3d&hl=en-US&gl=US&ceid=US:en"
+        x_handle: "nvidia"
+        category: "titan_drama"
+        weight: 1.50
+      - name: "杨立昆 / 大佬交锋与抵制大瓜"
+        url: "https://news.google.com/rss/search?q=(%22Yann+LeCun%22+OR+deClaude+OR+%22no+claude%22+OR+%22boycott+Claude%22+OR+%22Sam+Altman%22)+AI+when:4d&hl=en-US&gl=US&ceid=US:en"
+        x_handle: "ylecun"
+        category: "titan_drama"
+        weight: 1.55
+      - name: "大厂突发争议 / 抵制 / 宕机"
+        url: "https://news.google.com/rss/search?q=(Anthropic+OR+OpenAI+OR+Claude+OR+Gemini+OR+Grok)+(boycott+OR+backlash+OR+declaude+OR+feud+OR+controversy)+when:4d&hl=en-US&gl=US&ceid=US:en"
+        x_handle: ""
+        category: "titan_drama"
+        weight: 1.50
+
+    influencer_feeds:
+      - name: "Ethan Mollick (@emollick)"
+        url: "https://bsky.app/profile/emollick.bsky.social/rss"
+        x_handle: "emollick"
+        category: "influencer"
+        weight: 1.55
+      - name: "Nathan Lambert (@natolambert)"
+        url: "https://bsky.app/profile/natolambert.bsky.social/rss"
+        x_handle: "natolambert"
+        category: "influencer"
+        weight: 1.50
+      - name: "Simon Willison (@simonw)"
+        url: "https://bsky.app/profile/simonwillison.net/rss"
+        x_handle: "simonw"
+        category: "influencer"
+        weight: 1.45
+      - name: "David Ha / Sakana AI (@hardmaru)"
+        url: "https://bsky.app/profile/hardmaru.bsky.social/rss"
+        x_handle: "hardmaru"
+        category: "influencer"
+        weight: 1.40
+
+    rss_feeds:
+      - name: "The Rundown AI"
+        url: "https://rss.beehiiv.com/feeds/2R3C6Bt5wj.xml"
+        x_handle: "rowancheung"
+        category: "frontier"
+        weight: 1.45
+      - name: "Ben's Bites"
+        url: "https://bensbites.substack.com/feed"
+        x_handle: "bensbitesdaily"
+        category: "business"
+        weight: 1.45
+      - name: "Lenny's Newsletter"
+        url: "https://www.lennysnewsletter.com/feed"
+        x_handle: "lennysan"
+        category: "business"
+        weight: 1.45
+      - name: "SaaStr"
+        url: "https://www.saastr.com/feed/"
+        x_handle: "jasonlk"
+        category: "business"
+        weight: 1.35
+      - name: "Paul Graham Essays"
+        url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_paulgraham.xml"
+        x_handle: "paulg"
+        category: "business"
+        weight: 1.50
+      - name: "Product Hunt"
+        url: "https://www.producthunt.com/feed"
+        x_handle: "ProductHunt"
+        category: "business"
+        weight: 1.30
+      - name: "TechCrunch AI"
+        url: "https://techcrunch.com/category/artificial-intelligence/feed/"
+        x_handle: "TechCrunch"
+        category: "business"
+        weight: 1.25
+      - name: "Simon Willison Blog"
+        url: "https://simonwillison.net/atom/everything/"
+        x_handle: "simonw"
+        category: "frontier"
+        weight: 1.40
+      - name: "Interconnects AI"
+        url: "https://www.interconnects.ai/feed"
+        x_handle: "natolambert"
+        category: "trend"
+        weight: 1.40
+      - name: "Latent Space"
+        url: "https://www.latent.space/feed"
+        x_handle: "swyx"
+        category: "trend"
+        weight: 1.35
+      - name: "The Verge AI"
+        url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+        x_handle: "verge"
+        category: "trend"
+        weight: 1.25
