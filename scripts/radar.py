@@ -195,7 +195,7 @@ def load_config() -> Dict[str, Any]:
     except Exception:
         pass
 
-    text = CONFIG_PATH.read_text(encoding="utf-8")
+    text = cfg_file.read_text(encoding="utf-8")
     for key, target in [
         ("lookback_hours", "lookback_hours"),
         ("lab_lookback_days", "lab_lookback_days"),
